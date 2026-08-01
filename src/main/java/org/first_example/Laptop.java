@@ -1,9 +1,8 @@
 package org.first_example;
 
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
+
+import java.util.List;
 
 //@Embeddable
 
@@ -14,8 +13,8 @@ public class Laptop {
     private String brand;
     private String model;
     private int ram;
-    @ManyToOne
-    private alien alien1;
+   /* @ManyToMany(mappedBy = "laptops")
+    private List<alien> aliens;*/
 
     public int getLid() {
         return lid;
@@ -49,13 +48,13 @@ public class Laptop {
         this.ram = ram;
     }
 
-    public alien getAlien1() {
-        return alien1;
+   /* public List<alien> getAliens() {
+        return aliens;
     }
 
-    public void setAlien1(alien alien1) {
-        this.alien1 = alien1;
-    }
+    public void setAliens(List<alien> aliens) {
+        this.aliens = aliens;
+    }*/
 
     @Override
     public String toString() {

@@ -24,15 +24,34 @@ public class Main {
         l2.setModel("Rog");
         l2.setRam(16);
 
+        Laptop l3 = new Laptop();
+        l3.setLid(103);
+        l3.setBrand("Apple");
+        l3.setModel("Macbook");
+        l3.setRam(8);
+
         alien alien = new alien();
         alien.setId(1);
         alien.setName("alien");
-        alien.setTech("Java");
+        alien.setTech("Ai");
+
+        alien alien1 = new alien();
+        alien1.setId(2);
+        alien1.setName("sam");
+        alien1.setTech("Java");
+
+        alien alien2 = new alien();
+        alien2.setId(3);
+        alien2.setName("subhra");
+        alien2.setTech("python");
+
         alien.setLaptops(Arrays.asList(l1,l2));
+        alien1.setLaptops(Arrays.asList(l3));
+/*
+        l1.setAliens(Arrays.asList(alien,alien2));
+        l2.setAliens(Arrays.asList(alien,alien1));
+        l3.setAliens(Arrays.asList(alien1));*/
 
-
-        l1.setAlien1(alien);
-        l2.setAlien1(alien);
 
 
         SessionFactory sf = new Configuration()
@@ -48,15 +67,24 @@ public class Main {
 
         session.persist(l1);
         session.persist(l2);
+        session.persist(l3);
         session.persist(alien);
+        session.persist(alien1);
+      //  session.persist(alien2);
 
         tx.commit();
 
-        //alien alien1 =session.get(alien.class,1);
+
 
 
 
         session.close();
+        Session s = sf.openSession();
+        alien alien5 =s.get(alien.class,1);
+/*
+         System.out.println(alien2);
+*/
+       s.close();
         sf.close();
 
 

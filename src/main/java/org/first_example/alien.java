@@ -1,8 +1,6 @@
 package org.first_example;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.util.List;
 
@@ -16,7 +14,11 @@ public class alien {
     private String tech;
     /*@OneToOne
     private Laptop laptop;*/
-@OneToMany(mappedBy ="alien1" )
+//@OneToMany(mappedBy ="alien1" )
+
+  //  @ManyToMany
+
+    @OneToMany(fetch = FetchType.EAGER)
     private List<Laptop> laptops;
 
 //    @Transient // will not store in database
